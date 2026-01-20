@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+</head>
+<body>
+    <form method="post" name="task_edit_form">
+        {% csrf_token %}
+        <label>Task Name: </label>
+        <input type="text" value="{{get_task.Task_name}}" name="Task_name"/>
+        <br>
+        <p><label for="story">Description: </label></p>
+        <textarea id="story" name="Description" rows="5" cols="33">{{get_task.Description}}</textarea>
+        <br>
+        {% if get_task.Status %}
+            <input type="radio" name="status_check" value="True" checked/>
+            <label for="complete">Complete</label><br>
+            <input type="radio" name="status_check" value="False" />
+            <label for="incomplete">Incomplete</label><br>
+        {% else %}
+            <input type="radio" name="status_check" value="False" checked/>
+            <label for="incomplete">Incomplete</label><br>
+            <input type="radio" name="status_check" value="True" />
+            <label for="complete">Complete</label><br>
+        {% endif %}
+        <br>
+        <input type="submit" value="Update" name="update" />
+    </form>
+</body>
+</html>

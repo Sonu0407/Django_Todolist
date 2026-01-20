@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do Items</title>
+</head>
+<body>
+    <h1>Tasks</h1>
+    <br>
+    <a href="{% url 'todolist:add_task' %}">Add a New Task</a>
+        <table>
+            <tr>
+                <th>Your Task</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+            {% for Task in Tasks %}
+            <tr> 
+                <td>
+                    <ul>
+                        <li>
+                            <a href="{% url 'todolist:details' Task.id %}"><p>{{Task.Task_name}}</p></a>
+                        </li>
+                    </ul>
+                </td>
+                <td>
+                    <ul>
+                        <li><a href="{% url 'todolist:edit_task' Task.id %}">&#9998;</a></li>
+                    </ul>
+                </td>
+                <td>
+                    <ul>
+                        <li><a href="{% url 'todolist:delete_task' Task.id %}">&#x1F5D1;</a></li>
+                    </ul>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+</body>
+</html>

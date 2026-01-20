@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details</title>
+</head>
+<body>
+    <h1>Task Details</h1>
+    <h1>Task: {{taskinfo}}</h1>
+    <br>
+    <h2>Description: {{taskinfo.Description}}</h2>
+    <br>
+    {% if taskinfo.Status %}
+        <h3>Complete</h3>
+    {% else %}
+        <h3>Incomplete</h3>
+    {% endif %}
+</body>
+</html>

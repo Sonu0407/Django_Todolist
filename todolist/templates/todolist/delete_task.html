@@ -1,0 +1,6 @@
+<h1>{{delete_task.Task_name}}</h1>
+<p><h3>Are you sure wanna Delete this task ?</h3></p>
+<form method="post">
+    {% csrf_token %}
+    <input type="submit" value="Delete">
+</form>
